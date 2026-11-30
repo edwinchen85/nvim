@@ -227,7 +227,7 @@ return {
                 dotfiles = true,
                 git_ignored = true,
                 custom = { ".git/", ".cache", "tags", ".DS_Store" },
-                exclude = { ".env", ".env.*", ".dotfiles/", ".gitlab*" },
+                exclude = { ".env", ".env.*", ".dotfiles/", ".gitlab*", ".scratch" },
             },
             git = {
                 enable = true,

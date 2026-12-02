@@ -3,17 +3,6 @@ return {
     lazy = false,
     priority = 1000,
     config = function()
-        local function highlight_treesitter_context(hl, c)
-            hl.TreesitterContext = {
-                bg = c.bg,
-                fg = "NONE",
-            }
-            hl.TreesitterContextBottom = {
-                underline = true,
-                sp = c.comment,
-            }
-        end
-
         require("tokyonight").setup({
             -- your configuration comes here
             -- or leave it empty to use the default settings
@@ -53,8 +42,6 @@ return {
             ---@param hl Highlights
             ---@param c ColorScheme
             on_highlights = function(hl, c)
-                highlight_treesitter_context(hl, c)
-
                 -- Neutral float chrome. tokyonight's default FloatBorder uses
                 -- `border_highlight` (#27a1b9), which reads as a cyan accent on
                 -- every hover/diagnostic/cmp float. `comment` (#565f89) keeps the

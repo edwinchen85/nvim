@@ -16,9 +16,6 @@ return {
     -- text objects
     "machakann/vim-swap", -- swap delimited items
 
-    -- lsp
-    "neovim/nvim-lspconfig",
-
     -- development
     "nvim-lua/plenary.nvim",
     -- nvim-treesitter-textobjects is a dependency in plugins/mini-ai.lua

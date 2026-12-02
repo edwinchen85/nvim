@@ -49,9 +49,11 @@ return {
             ensure_installed = {
                 "prettier",
                 "stylua",
+                -- scripts/check.sh
+                "luacheck",
                 -- nvim-dap: JS / TS / Chrome (lua/plugins/dap.lua)
                 "js-debug-adapter",
-                -- nvim-dap-go (already installed; listed so a fresh machine gets it)
+                -- nvim-dap-go (lua/plugins/dap.lua)
                 "delve",
             },
         },

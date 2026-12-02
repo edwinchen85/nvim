@@ -2,8 +2,6 @@ return {
     "neovim/nvim-lspconfig",
     lazy = false,
     dependencies = {
-        -- nvim-lsp-file-operations moved to plugins/nvimtree.lua: requiring it here
-        -- pulled in nvim-tree.api at startup and defeated nvim-tree's lazy loading.
         {
             "folke/lazydev.nvim",
             ft = "lua",
@@ -101,7 +99,7 @@ return {
                 -- @vue/typescript-plugin loads from mason and can't resolve the project's
                 -- vue package; vue_ls gives the correct diagnostics, vtsls is only the
                 -- tsserver bridge. vtsls uses workspace TS which has a tsserver bug with vue re-exports;
-                -- drop only the false-positive TS2305 errors for module '"vue"'
+                -- drop the false-positive TS2305 errors for module '"vue"', and TS7016
                 ["textDocument/publishDiagnostics"] = function(err, result, ctx)
                     if result and result.uri and result.uri:match("%.vue$") and result.diagnostics then
                         result.diagnostics = vim.tbl_filter(function(d)
@@ -180,7 +178,8 @@ return {
         })
 
         -- lua_ls: disable built-in formatter (stylua via conform), suppress missing-fields.
-        -- Runtime/library/globals for nvim come from lazydev.
+        -- Runtime version, library and checkThirdParty come from lazydev
+        -- (lazydev/workspace.lua); inlay hints are on in lspconfig's lsp/lua_ls.lua.
         vim.lsp.config("lua_ls", {
             settings = {
                 Lua = {
@@ -188,9 +187,6 @@ return {
                     diagnostics = {
                         disable = { "missing-fields" },
                     },
-                    runtime = { version = "LuaJIT" },
-                    workspace = { checkThirdParty = false },
-                    hint = { enable = true },
                 },
             },
         })
@@ -219,10 +215,7 @@ return {
             },
         })
 
-        -- Inlay hints stay off by default (nvim's own default) -- there used to be an
-        -- LspAttach autocmd here enabling them per buffer. Turn them on for the
-        -- current buffer with `:ToggleInlayHint` / `<leader><tab>i`. The
-        -- ts_ls/vtsls `inlayHints` settings above are still what decides *which*
-        -- hints arrive once toggled on.
+        -- Inlay hints are off by default; `:ToggleInlayHint` / `<leader><tab>i` turns
+        -- them on per buffer. The `inlayHints` settings above pick which ones arrive.
     end,
 }

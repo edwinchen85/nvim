@@ -20,8 +20,9 @@ be absent.
   second import group.
 - `lua/config/settings.lua` calls `setup()` on `config/fugitive.lua` (status
   buffer; `fugitive_word_diff.lua`), `config/noeol.lua`, `config/hunk_yank.lua`
-  (marker-free `Vy` of hunk lines) and `config/signcolumn.lua` (1 cell, 2 while
-  diagnostic and git signs share a line); `lua/plugins/treesitter.lua` sets up
+  (marker-free `Vy` of hunk lines) and `config/statuscolumn.lua` (draws the
+  gutter: git sign and diagnostic sign side by side in one sign column);
+  `lua/plugins/treesitter.lua` sets up
   `config/diff_lang.lua`. `config/conflict_markers.lua` and `config/vue_blocks.lua`
   are shared libraries (the latter also used by the zdiff patch). Checks live in
   `lua/config/checks/`; `noeol` has none.

@@ -307,7 +307,7 @@ vim.api.nvim_create_autocmd("BufWritePre", {
 require("config.fugitive").setup()
 require("config.noeol").setup()
 require("config.hunk_yank").setup()
-require("config.signcolumn").setup()
+require("config.statuscolumn").setup()
 
 -- auto capitalize in markdown file
 -- vim.api.nvim_create_autocmd("InsertCharPre", {

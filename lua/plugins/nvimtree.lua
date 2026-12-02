@@ -164,7 +164,7 @@ return {
             local api = require("nvim-tree.api")
 
             local function opts(desc)
-                return { desc = "nvim-tree: " .. desc, buffer = bufnr, noremap = true, silent = true, nowait = true }
+                return { desc = "nvim-tree: " .. desc, buffer = bufnr, silent = true, nowait = true }
             end
 
             -- default mappings
@@ -177,52 +177,24 @@ return {
         end
 
         require("nvim-tree").setup({
-            disable_netrw = false,
             -- netrw is never loaded (config/options.lua), so there is no FileExplorer
             -- augroup to clear; `true` only ran `silent! autocmd! FileExplorer *`, which
             -- left a stale E216 in v:errmsg.
             hijack_netrw = false,
-            hijack_cursor = false,
             sync_root_with_cwd = true,
             respect_buf_cwd = true,
             hijack_directories = { enable = false },
-            actions = {
-                open_file = {
-                    quit_on_open = false,
-                },
-            },
-            diagnostics = {
-                enable = false,
-                icons = {
-                    hint = "",
-                    info = "",
-                    warning = "",
-                    error = "",
-                },
-            },
-            update_focused_file = {
-                enable = true,
-                update_root = { enable = false },
-                ignore_list = { "fugitive", "fugitiveblame", "git" },
-            },
+            update_focused_file = { enable = true },
             filters = {
                 dotfiles = true,
                 git_ignored = true,
                 custom = { ".git/", ".cache", "tags", ".DS_Store" },
                 exclude = { ".env", ".env.*", ".dotfiles/", ".gitlab*", ".scratch" },
             },
-            git = {
-                enable = true,
-                -- upstream default (was 200). Measured p90 for a bare `git rev-parse`
-                -- here is ~152ms under load, so a 200ms cap had almost no headroom --
-                -- and 5 timeouts make nvim-tree disable git integration for the session.
-                timeout = 400,
-            },
             on_attach = on_attach,
             view = {
                 -- fit the longest visible line, capped at the old fixed 40 columns
                 width = { min = 20, max = 40 },
-                side = "left",
             },
             renderer = {
                 indent_markers = {
@@ -234,30 +206,15 @@ return {
                     },
                 },
                 icons = {
-                    web_devicons = {
-                        file = { enable = true, color = true },
-                        folder = { enable = false },
-                    },
                     glyphs = {
                         default = "",
                         symlink = "",
-                        git = {
-                            unstaged = "",
-                            staged = "✓",
-                            unmerged = "",
-                            renamed = "➜",
-                            untracked = "★",
-                            deleted = "",
-                            ignored = "◌",
-                        },
                         folder = {
                             arrow_closed = "",
                             arrow_open = "",
-                            default = "",
-                            open = "",
-                            empty = "",
-                            empty_open = "",
-                            symlink = "",
+                        },
+                        git = {
+                            unstaged = "",
                         },
                     },
                 },

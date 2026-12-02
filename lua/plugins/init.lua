@@ -21,5 +21,5 @@ return {
 
     -- development
     "nvim-lua/plenary.nvim",
-    -- nvim-treesitter-textobjects is specced in plugins/textobjects.lua
+    -- nvim-treesitter-textobjects is a dependency in plugins/mini-ai.lua
 }

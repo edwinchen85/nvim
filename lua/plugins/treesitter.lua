@@ -111,6 +111,6 @@ return { -- Highlight, edit, and navigate code
         },
         indent = { enable = true, disable = { "ruby", "vue", "fugitive", "git" } },
         -- matchup is driven by its own plugin spec; textobjects live in
-        -- plugins/textobjects.lua — v1.0's setup() ignores both keys.
+        -- plugins/mini-ai.lua — v1.0's setup() ignores both keys.
     },
 }

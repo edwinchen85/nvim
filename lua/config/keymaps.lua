@@ -254,14 +254,14 @@ require("which-key").add({
     {
         "<leader>gj",
         function()
-            require("gitsigns").next_hunk()
+            require("gitsigns").nav_hunk("next")
         end,
         desc = "Next Hunk",
     },
     {
         "<leader>gk",
         function()
-            require("gitsigns").prev_hunk()
+            require("gitsigns").nav_hunk("prev")
         end,
         desc = "Prev Hunk",
     },
@@ -301,13 +301,6 @@ require("which-key").add({
         desc = "Stage Buffer",
     },
     {
-        "<leader>gu",
-        function()
-            require("gitsigns").undo_stage_hunk()
-        end,
-        desc = "Undo Last Stage Hunk",
-    },
-    {
         "<leader>go",
         function()
             require("fff_plus").git_status()
@@ -319,7 +312,6 @@ require("which-key").add({
     { "<leader>gh", "<cmd>diffget //2<cr>", desc = "Diffget Target Branch" },
     { "<leader>gl", "<cmd>diffget //3<cr>", desc = "Diffget Merge Branch" },
     { "<leader>gv", "<cmd>GV<cr>", desc = "Git Commit Browser" },
-    { "<leader>gx", "<cmd>Gitsigns toggle_deleted<cr>", desc = "Toggle deleted" },
 })
 
 -- Copy a file:line reference to the system clipboard, for pasting into an

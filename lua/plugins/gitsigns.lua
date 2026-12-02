@@ -16,44 +16,26 @@ local function patch_scratch_buf_highlighting()
     end
 end
 
+local signs = {
+    add = { text = "▎" },
+    change = { text = "▎" },
+    delete = { text = "󰐊" },
+    topdelete = { text = "󰐊" },
+    changedelete = { text = "▎" },
+    untracked = { text = "┆" },
+}
+
 return {
     "lewis6991/gitsigns.nvim",
     event = { "BufReadPre", "BufNewFile" },
     config = function()
         patch_scratch_buf_highlighting()
         require("gitsigns").setup({
-            signs = {
-                add = { text = "▎" },
-                change = { text = "▎" },
-                delete = { text = "󰐊" },
-                topdelete = { text = "󰐊" },
-                changedelete = { text = "▎" },
-                untracked = { text = "┆" },
-            },
-            signs_staged = {
-                add = { text = "▎" },
-                change = { text = "▎" },
-                delete = { text = "󰐊" },
-                topdelete = { text = "󰐊" },
-                changedelete = { text = "▎" },
-                untracked = { text = "┆" },
-            },
-            signs_staged_enable = true,
-            numhl = false,
-            linehl = false,
-            watch_gitdir = { interval = 1000 },
+            signs = signs,
+            signs_staged = signs,
             update_debounce = 200,
-            status_formatter = nil, -- Use default
-            preview_config = {
-                -- Options passed to nvim_open_win; no `border`, so the popup
-                -- picks up `vim.o.winborder` (gitsigns/popup.lua:28).
-                style = "minimal",
-                relative = "cursor",
-                row = 0,
-                col = 1,
-            },
             on_attach = function(bufnr)
-                if vim.api.nvim_buf_get_name(bufnr):match("fugitive") then
+                if vim.api.nvim_buf_get_name(bufnr):match("^fugitive://") then
                     return false
                 end
 

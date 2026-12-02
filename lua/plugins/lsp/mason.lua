@@ -1,29 +1,34 @@
+-- Servers to install AND enable. mason-lspconfig otherwise enables every
+-- installed server, so leftovers from `:Mason` would attach too.
+local servers = {
+    "ts_ls",
+    "vtsls",
+    "html",
+    "cssls",
+    "jsonls",
+    "tailwindcss",
+    "svelte",
+    "lua_ls",
+    "graphql",
+    "emmet_language_server",
+    "prismals",
+    "pyright",
+    "eslint",
+    "gopls",
+    "vue_ls",
+}
+
 return {
     {
-        "williamboman/mason-lspconfig.nvim",
+        "mason-org/mason-lspconfig.nvim",
         event = { "BufReadPre", "BufNewFile" },
         opts = {
-            -- list of servers for mason to install
-            ensure_installed = {
-                "ts_ls",
-                "vtsls",
-                "html",
-                "cssls",
-                "tailwindcss",
-                "svelte",
-                "lua_ls",
-                "graphql",
-                "emmet_language_server",
-                "prismals",
-                "pyright",
-                "eslint",
-                "gopls",
-                "vue_ls",
-            },
+            ensure_installed = servers,
+            automatic_enable = servers,
         },
         dependencies = {
             {
-                "williamboman/mason.nvim",
+                "mason-org/mason.nvim",
                 opts = {
                     ui = {
                         icons = {
@@ -44,8 +49,6 @@ return {
             ensure_installed = {
                 "prettier",
                 "stylua",
-                "shellcheck",
-                "shfmt",
                 -- nvim-dap: JS / TS / Chrome (lua/plugins/dap.lua)
                 "js-debug-adapter",
                 -- nvim-dap-go (already installed; listed so a fresh machine gets it)
@@ -53,7 +56,7 @@ return {
             },
         },
         dependencies = {
-            "williamboman/mason.nvim",
+            "mason-org/mason.nvim",
         },
     },
 }

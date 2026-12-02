@@ -56,5 +56,4 @@ lua). A language without that query falls back to dropbar's own symbol names.
 - Servers: `lua/plugins/lsp/lsp.lua`; its comments explain the `.vue` split
   (`vtsls` + `vue_ls`, `ts_ls` for plain TS/JS). Installs:
   `lua/plugins/lsp/mason.lua`. Attach keymaps: `lua/core/lsp.lua`.
-- Completion: blink.cmp, `lua/plugins/blink.lua`. `lua/plugins/cmp.lua` is the
-  disabled rollback; its comments describe cmp, not blink.
+- Completion: blink.cmp, `lua/plugins/blink.lua`.

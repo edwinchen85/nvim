@@ -1,4 +1,4 @@
--- Completion. Replaces nvim-cmp (lua/plugins/cmp.lua, kept but disabled).
+-- Completion.
 -- Borders are left unset: blink falls back to `vim.o.winborder` (rounded,
 -- set in config/options.lua) when a window border is nil -- window/utils.lua:6.
 -- blink registers its own LSP client capabilities via `vim.lsp.config("*")`,
@@ -76,7 +76,7 @@ return {
                 auto_show = true,
                 draw = {
                     treesitter = { "lsp" },
-                    -- icon, label, source tag -- the cmp `fields` order
+                    -- icon, label, source tag
                     columns = {
                         { "kind_icon" },
                         { "label", "label_description", gap = 1 },

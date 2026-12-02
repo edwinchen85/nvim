@@ -10,7 +10,6 @@ return { -- Highlight, edit, and navigate code
         -- injection queries ("; inherits: html_tags"). Without this, neovim 0.12+
         -- fails to resolve the inheritance and all vue injections silently break.
         vim.treesitter.language.register("html", "html_tags")
-        vim.treesitter.language.register("tsx", "typescriptreact")
     end,
     config = function(_, opts)
         local ts = require("nvim-treesitter")
@@ -41,6 +40,18 @@ return { -- Highlight, edit, and navigate code
             indent_disable[lang] = true
         end
 
+        -- get_available() fires User TSUpdate and rebuilds the list; build it once.
+        local available
+        local function is_available(lang)
+            if not available then
+                available = {}
+                for _, l in ipairs(ts.get_available()) do
+                    available[l] = true
+                end
+            end
+            return available[lang]
+        end
+
         vim.api.nvim_create_autocmd("FileType", {
             desc = "Enable treesitter highlighting and indentation",
             callback = function(args)
@@ -68,7 +79,7 @@ return { -- Highlight, edit, and navigate code
 
                 if installed[lang] then
                     start()
-                elseif opts.auto_install and vim.tbl_contains(ts.get_available(), lang) then
+                elseif opts.auto_install and is_available(lang) then
                     ts.install({ lang }):await(vim.schedule_wrap(function()
                         refresh_installed()
                         start()
@@ -102,14 +113,10 @@ return { -- Highlight, edit, and navigate code
         },
         -- Autoinstall languages that are not installed
         auto_install = true,
-        highlight = {
-            enable = true,
-            -- Some languages depend on vim's regex highlighting system (such as Ruby) for indent rules.
-            --  If you are experiencing weird indenting issues, add the language to
-            --  the list of additional_vim_regex_highlighting and disabled languages for indent.
-            additional_vim_regex_highlighting = { "ruby", "fugitive", "git" },
-        },
-        indent = { enable = true, disable = { "ruby", "vue", "fugitive", "git" } },
+        -- fugitive/git buffers parse as diff (config/diff_lang.lua) but keep
+        -- fugitive's own syntax highlighting on top.
+        highlight = { additional_vim_regex_highlighting = { "fugitive", "git" } },
+        indent = { disable = { "vue", "fugitive", "git" } },
         -- matchup is driven by its own plugin spec; textobjects live in
         -- plugins/mini-ai.lua — v1.0's setup() ignores both keys.
     },

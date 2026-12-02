@@ -123,5 +123,27 @@ return {
             return update(self)
         end
         require("snacks").setup(opts)
+        -- An image buffer that is unloaded and later reloaded while events are off
+        -- ('eventignore', as some plugins set it) skips snacks' BufReadCmd, so the raw
+        -- PNG bytes land in the buffer as text under the image. Clear them and attach
+        -- the image again once the buffer is back in a window.
+        vim.api.nvim_create_autocmd("BufWinEnter", {
+            group = vim.api.nvim_create_augroup("snacks_image_raw", { clear = true }),
+            callback = function(ev)
+                local buf = ev.buf
+                if vim.bo[buf].filetype ~= "image" then
+                    return
+                end
+                local lines = vim.api.nvim_buf_get_lines(buf, 0, 2, false)
+                if #lines < 2 and (lines[1] or "") == "" then
+                    return
+                end
+                vim.bo[buf].modifiable = true
+                vim.api.nvim_buf_set_lines(buf, 0, -1, false, {})
+                vim.bo[buf].modifiable = false
+                vim.bo[buf].modified = false
+                require("snacks.image.buf").attach(buf)
+            end,
+        })
     end,
 }

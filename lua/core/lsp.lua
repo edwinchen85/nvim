@@ -5,7 +5,6 @@ vim.api.nvim_create_autocmd("LspAttach", {
             vim.keymap.set(mode, lhs, rhs, { buffer = ev.buf, silent = true, desc = desc })
         end
 
-        map("n", "gr", vim.lsp.buf.references, "Show LSP references")
         map("n", "gD", vim.lsp.buf.declaration, "Go to declaration")
         map("n", "gd", vim.lsp.buf.definition, "Show LSP definition")
         map("n", "gi", vim.lsp.buf.implementation, "Show LSP implementations")
@@ -13,18 +12,13 @@ vim.api.nvim_create_autocmd("LspAttach", {
         map({ "n", "v" }, "ga", vim.lsp.buf.code_action, "See available code actions")
         map("n", "gR", vim.lsp.buf.rename, "Smart rename")
         map("n", "gl", vim.diagnostic.open_float, "Show line diagnostics")
-        map("n", "[d", function()
-            vim.diagnostic.jump({ count = -1, on_jump = vim.diagnostic.open_float })
-        end, "Go to previous diagnostic")
-        map("n", "]d", function()
-            vim.diagnostic.jump({ count = 1, on_jump = vim.diagnostic.open_float })
-        end, "Go to next diagnostic")
-        map("n", "K", vim.lsp.buf.hover, "Show documentation for what is under cursor")
-        map("n", "<leader>rs", ":LspRestart<CR>", "Restart LSP")
+        -- nvim's own :lsp restart (_core/ex_cmd.lua); lspconfig drops its :Lsp* commands when :lsp exists
+        map("n", "<leader>rs", "<cmd>lsp restart<CR>", "Restart LSP")
     end,
 })
 
--- Horizontal padding for LSP floats (hover, signature help).
+-- Horizontal padding for LSP floats (hover, signature help) and diagnostic
+-- floats; other callers (pipetable's cell peek) are left alone.
 --
 -- There is no padding option: `open_floating_preview` only takes offset_x/y,
 -- which move the window rather than pad it, and `nvim_open_win` rejects
@@ -39,9 +33,16 @@ vim.api.nvim_create_autocmd("LspAttach", {
 -- render-markdown still recognises the code block.
 local FLOAT_PAD = (" "):rep(1)
 local open_floating_preview = vim.lsp.util.open_floating_preview
+-- focus_id: lsp/buf.lua and lsp/handlers.lua use the LSP method; diagnostic/_float.lua
+-- uses the float's scope.
+local DIAGNOSTIC_SCOPES = { line = true, cursor = true, buffer = true }
+local function is_padded(opts)
+    local id = opts and opts.focus_id
+    return type(id) == "string" and (id:match("^textDocument/") ~= nil or DIAGNOSTIC_SCOPES[id] == true)
+end
 ---@diagnostic disable-next-line: duplicate-set-field
 vim.lsp.util.open_floating_preview = function(contents, syntax, opts, ...)
-    if type(contents) == "table" then
+    if type(contents) == "table" and is_padded(opts) then
         local padded = {}
         for i, line in ipairs(contents) do
             padded[i] = line:match("^```") and line or (FLOAT_PAD .. line .. FLOAT_PAD)
@@ -53,7 +54,7 @@ end
 
 -- No `border`: open_floating_preview falls back to `vim.o.winborder`
 -- (lsp/util.lua:37), set to "rounded" in config/options.lua.
-local border_opts = {
+local float_opts = {
     focusable = true,
     style = "minimal",
     source = true,
@@ -64,7 +65,13 @@ local border_opts = {
 local severity = vim.diagnostic.severity
 
 vim.diagnostic.config({
-    float = border_opts,
+    float = float_opts,
+    -- the built-in [d / ]d (_core/defaults.lua) read this; open the float on arrival
+    jump = {
+        on_jump = function(_, bufnr)
+            vim.diagnostic.open_float({ bufnr = bufnr, focus = false })
+        end,
+    },
     signs = {
         text = {
             [severity.ERROR] = " ",
@@ -81,12 +88,12 @@ vim.diagnostic.config({
 -- `nvim__redraw` on the spot. That draws the window mid-reload, after
 -- treesitter has detached but before it reattaches -- so markdown links flash
 -- their raw `[text](url)` for a frame. Same redraw, deferred until the reload
--- is done.
+-- is done. Mirrors the built-in (diagnostic.lua), floats skipped like there.
 vim.api.nvim_create_autocmd("DiagnosticChanged", {
     group = vim.api.nvim_create_augroup("nvim.diagnostic.status", { clear = true }),
     callback = function(ev)
         vim.schedule(function()
-            if vim.api.nvim_buf_is_loaded(ev.buf) then
+            if vim.api.nvim_buf_is_loaded(ev.buf) and vim.fn.win_gettype(vim.fn.bufwinid(ev.buf)) == "" then
                 vim.api.nvim__redraw({ buf = ev.buf, statusline = true })
             end
         end)
@@ -101,10 +108,7 @@ vim.lsp.log.set_level(vim.log.levels.ERROR)
 local _notify = vim.notify
 vim.notify = function(msg, ...)
     -- msg is not always a string (callers pass tables/numbers), so guard before matching
-    if
-        type(msg) == "string"
-        and (msg:match("%[lspconfig%]") or msg:match("warning: multiple different client offset_encodings"))
-    then
+    if type(msg) == "string" and msg:match("%[lspconfig%]") then
         return
     end
     return _notify(msg, ...)

@@ -37,6 +37,9 @@ local function reload_if_created(buf)
     if
         name ~= ""
         and vim.bo[buf].buftype == ""
+        -- snacks shows images in an empty buffer of its own: re-editing it re-runs
+        -- its BufReadCmd and leaves the image stuck on "identify loading …"
+        and vim.bo[buf].filetype ~= "image"
         and not vim.bo[buf].modified
         and vim.api.nvim_buf_line_count(buf) == 1
         and vim.api.nvim_buf_get_lines(buf, 0, 1, false)[1] == ""

@@ -110,6 +110,18 @@ return {
                 return e
             end
         end
+        -- An image buffer's placement hides itself when the buffer leaves its last window,
+        -- but snacks only un-hides inline (doc) images: back in a window, the image stays
+        -- blank and the stale "identify loading …" spinner text shows through. Un-hide it
+        -- once a window shows it again. (Placement.new captures `update`, so patch first.)
+        local placement = require("snacks.image.placement")
+        local update = placement.update
+        placement.update = function(self)
+            if self.hidden and not self.opts.inline and #self:wins() > 0 then
+                self.hidden = false
+            end
+            return update(self)
+        end
         require("snacks").setup(opts)
     end,
 }

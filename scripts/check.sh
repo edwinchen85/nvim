@@ -28,10 +28,10 @@ else
 fi
 
 # Checks that load the full config say so in their header (`nvim --headless -c 'luafile ...'`);
-# the rest are pure and run with `nvim -l`. TMUX is unset so smart-splits stays quiet.
+# the rest are pure and run with `nvim -l`.
 for check in lua/config/checks/*.lua; do
     if grep -q "^-- run with: nvim --headless" "$check"; then
-        out=$(env -u TMUX -u TMUX_PANE nvim --headless -c "luafile $check" 2>&1) || fail "$check"
+        out=$(nvim --headless -c "luafile $check" 2>&1) || fail "$check"
     else
         out=$(nvim -l "$check" 2>&1) || fail "$check"
     fi

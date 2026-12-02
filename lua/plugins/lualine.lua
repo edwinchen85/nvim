@@ -72,8 +72,8 @@ return {
                 component_separators = { left = "|", right = "" },
                 section_separators = { left = "", right = "" },
                 disabled_filetypes = {
-                    statusline = { "alpha", "dashboard", "snacks_dashboard", "NvimTree", "" },
-                    winbar = { "alpha", "dashboard", "snacks_dashboard", "NvimTree", "" },
+                    statusline = { "dashboard", "snacks_dashboard", "NvimTree", "" },
+                    winbar = { "dashboard", "snacks_dashboard", "NvimTree", "" },
                 },
                 -- pipetable's cell editor float (see `plugins/pipetable.lua`): keep
                 -- the markdown window's statusline while typing in a cell.

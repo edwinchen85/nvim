@@ -18,7 +18,6 @@ return {
             "help",
             "text",
             "markdown",
-            "alpha",
             "NvimTree",
             "lazy",
             "mason",

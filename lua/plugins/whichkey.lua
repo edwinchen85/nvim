@@ -82,7 +82,6 @@ return {
     keys = {
         { "<leader>h", "<cmd>nohl<cr>", desc = "No Highlight" },
         { "<leader>;", "@:", desc = "Repeat Command" },
-        { "<leader>A", "<cmd>Alpha<cr>", desc = "Alpha" },
         {
             "<leader>c",
             function()

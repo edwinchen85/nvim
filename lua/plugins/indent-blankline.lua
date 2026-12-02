@@ -21,7 +21,6 @@ return {
                 filetypes = {
                     "help",
                     "json",
-                    "alpha",
                     "neo-tree",
                     "snacks_dashboard",
                     "Trouble",

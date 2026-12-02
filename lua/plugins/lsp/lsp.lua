@@ -6,6 +6,7 @@ return {
         -- pulled in nvim-tree.api at startup and defeated nvim-tree's lazy loading.
         {
             "folke/lazydev.nvim",
+            ft = "lua",
             opts = {
                 library = {
                     { path = "snacks.nvim", words = { "Snacks" } },
@@ -15,12 +16,6 @@ return {
         { "b0o/schemastore.nvim" },
     },
     config = function()
-        -- suppress vtsls diagnostics on .vue files
-        -- root cause: @vue/typescript-plugin loads from mason, can't resolve project's vue package
-        -- vue_ls provides correct diagnostics; vtsls only needed for tsserver bridge
-
-        -- capabilities for all servers
-        --
         -- fileOperations declares what nvim-lsp-file-operations relies on. Per LSP
         -- spec a server may withhold workspace.fileOperations.willRename (which that
         -- plugin gates on) unless the client advertises support -- ts_ls happens to
@@ -29,8 +24,9 @@ return {
         -- default_capabilities(), because requiring it here would trip lazy.nvim's
         -- auto_load and drag nvim-tree back into startup. These six flags are the
         -- complete LSP fileOperations set and match that function's output.
+        -- nvim merges its own default client capabilities underneath.
         vim.lsp.config("*", {
-            capabilities = vim.tbl_deep_extend("force", vim.lsp.protocol.make_client_capabilities(), {
+            capabilities = {
                 workspace = {
                     fileOperations = {
                         willCreate = true,
@@ -41,12 +37,12 @@ return {
                         didDelete = true,
                     },
                 },
-            }),
+            },
         })
 
-        -- ts_ls: JS/TS only — vue files handled by vtsls
-        -- force ts_ls to use its bundled TS (6.0.2) instead of workspace TS (5.7.2)
-        -- TS 5.7.2 tsserver has a bug where vue re-exports fail despite tsc working fine
+        -- ts_ls: JS/TS only (its default filetypes) — vue files handled by vtsls
+        -- force ts_ls to use its bundled TS instead of the workspace TS:
+        -- workspace TS 5.7.x tsserver has a bug where vue re-exports fail despite tsc working fine
         local ts_ls_tsserver = vim.fn.stdpath("data")
             .. "/mason/packages/typescript-language-server/node_modules/typescript/lib/tsserver.js"
         local ts_inlay_hints = {
@@ -60,8 +56,6 @@ return {
         }
 
         vim.lsp.config("ts_ls", {
-            filetypes = { "typescript", "javascript", "javascriptreact", "typescriptreact" },
-            cmd = { "typescript-language-server", "--stdio" },
             init_options = {
                 tsserver = { path = ts_ls_tsserver },
             },
@@ -104,9 +98,11 @@ return {
                 },
             },
             handlers = {
-                -- vtsls uses workspace TS which has a tsserver bug with vue re-exports;
+                -- @vue/typescript-plugin loads from mason and can't resolve the project's
+                -- vue package; vue_ls gives the correct diagnostics, vtsls is only the
+                -- tsserver bridge. vtsls uses workspace TS which has a tsserver bug with vue re-exports;
                 -- drop only the false-positive TS2305 errors for module '"vue"'
-                ["textDocument/publishDiagnostics"] = function(err, result, ctx, config)
+                ["textDocument/publishDiagnostics"] = function(err, result, ctx)
                     if result and result.uri and result.uri:match("%.vue$") and result.diagnostics then
                         result.diagnostics = vim.tbl_filter(function(d)
                             if d.code == 2305 and d.message and d.message:match('"vue"') then
@@ -119,7 +115,7 @@ return {
                             return true
                         end, result.diagnostics)
                     end
-                    vim.lsp.diagnostic.on_publish_diagnostics(err, result, ctx, config)
+                    vim.lsp.diagnostic.on_publish_diagnostics(err, result, ctx)
                 end,
             },
         })
@@ -140,7 +136,7 @@ return {
             },
         })
 
-        -- emmet: add vue + svelte filetypes beyond defaults
+        -- emmet: narrow the defaults to web filetypes, plus plain javascript
         vim.lsp.config("emmet_language_server", {
             filetypes = {
                 "css",
@@ -156,19 +152,11 @@ return {
             },
         })
 
-        -- eslint: disable formatting (conform/prettier owns it), support flat + legacy configs
+        -- eslint: disable formatting (conform/prettier owns it); the default
+        -- root_dir already requires a flat or legacy eslint config
         vim.lsp.config("eslint", {
-            root_dir = require("lspconfig.util").root_pattern(
-                "eslint.config.js",
-                "eslint.config.mjs",
-                "eslint.config.cjs",
-                ".eslintrc.js",
-                ".eslintrc.cjs",
-                ".eslintrc.json",
-                ".eslintrc"
-            ),
             settings = {
-                format = { enable = false },
+                format = false,
             },
             handlers = {
                 -- forward the full signature: the builtin reads ctx.client_id when
@@ -191,38 +179,24 @@ return {
             },
         })
 
-        -- lua_ls: disable built-in formatter (stylua via conform), suppress missing-fields, configure runtime
+        -- lua_ls: disable built-in formatter (stylua via conform), suppress missing-fields.
+        -- Runtime/library/globals for nvim come from lazydev.
         vim.lsp.config("lua_ls", {
             settings = {
                 Lua = {
                     format = { enable = false },
                     diagnostics = {
                         disable = { "missing-fields" },
-                        globals = { "vim", "spec", "Snacks" },
                     },
-                    runtime = {
-                        version = "LuaJIT",
-                        special = { spec = "require" },
-                    },
-                    workspace = {
-                        checkThirdParty = false,
-                        library = {
-                            [vim.fn.expand("$VIMRUNTIME/lua")] = true,
-                            [vim.fn.stdpath("config") .. "/lua"] = true,
-                        },
-                    },
+                    runtime = { version = "LuaJIT" },
+                    workspace = { checkThirdParty = false },
                     hint = { enable = true },
-                    telemetry = { enable = false },
                 },
             },
         })
 
-        -- tailwindcss: color provider + folding capabilities, extended filetypes
-        local tw_capabilities = vim.lsp.protocol.make_client_capabilities()
-        tw_capabilities.textDocument.colorProvider = { dynamicRegistration = false }
-        tw_capabilities.textDocument.foldingRange = { dynamicRegistration = false, lineFoldingOnly = true }
+        -- tailwindcss: narrow the defaults to web filetypes
         vim.lsp.config("tailwindcss", {
-            capabilities = tw_capabilities,
             filetypes = {
                 "css",
                 "html",
@@ -234,36 +208,14 @@ return {
                 "vue",
                 "svelte",
             },
-            settings = {
-                tailwindCSS = {
-                    experimental = {
-                        configFile = nil,
-                    },
-                    lint = {
-                        cssConflict = "warning",
-                        invalidApply = "error",
-                        invalidConfigPath = "error",
-                        invalidScreen = "error",
-                        invalidTailwindDirective = "error",
-                        invalidVariant = "error",
-                        recommendedVariantOrder = "warning",
-                    },
-                    validate = true,
-                },
-            },
         })
 
-        -- vue_ls: hybrid mode (vtsls handles TS in .vue, vue_ls handles template/style)
+        -- vue_ls: vtsls handles TS in .vue, vue_ls handles template/style
         vim.lsp.config("vue_ls", {
             settings = {
                 css = { lint = { unknownAtRules = "ignore" } },
                 scss = { lint = { unknownAtRules = "ignore" } },
                 less = { lint = { unknownAtRules = "ignore" } },
-            },
-            init_options = {
-                vue = {
-                    hybridMode = true,
-                },
             },
         })
 

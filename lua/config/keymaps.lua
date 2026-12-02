@@ -171,8 +171,8 @@ u.xmap("p", "pgvygp=<Esc>", { remap = true })
 u.xmap("P", "Pgvygp=<Esc>", { remap = true })
 
 -- is.vim + Asterisk
-u.nmap("n", "<Plug>(is-nohl)nzz<Cmd>lua require('hlslens').start()<CR>", { remap = false })
-u.nmap("N", "<Plug>(is-nohl)Nzz<Cmd>lua require('hlslens').start()<CR>", { remap = false })
+u.nmap("n", "<Plug>(is-n)zz<Cmd>lua require('hlslens').start()<CR>", { remap = true })
+u.nmap("N", "<Plug>(is-N)zz<Cmd>lua require('hlslens').start()<CR>", { remap = true })
 u.nmap("*", "<Plug>(asterisk-z*)<Plug>(is-nohl-1)<Cmd>lua require('hlslens').start()<CR>", { remap = true })
 u.nmap("g*", "<Plug>(asterisk-gz*)<Plug>(is-nohl-1)<Cmd>lua require('hlslens').start()<CR>", { remap = true })
 u.nmap("#", "<Plug>(asterisk-z#)<Plug>(is-nohl-1)<Cmd>lua require('hlslens').start()<CR>", { remap = true })

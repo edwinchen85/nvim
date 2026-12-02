@@ -162,9 +162,7 @@ vim.api.nvim_create_autocmd("CmdlineLeave", {
         local ct = vim.fn.getcmdtype()
         if ct == "/" or ct == "?" then
             vim.schedule(function()
-                pcall(function()
-                    require("hlslens").start()
-                end)
+                require("hlslens").start()
             end)
         end
     end,

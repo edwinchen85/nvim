@@ -25,13 +25,8 @@ return {
                 replace = badge(hl.get("DiagnosticError", "fg")),
                 visual = badge(hl.get("Statement", "fg")),
                 insert = badge(fg),
-                -- lualine renders select mode with the `visual` theme and has no
-                -- `select` key of its own; these three exist for the statusline
-                -- (command, terminal) and for modicator, which reads `a.bg` per mode
-                -- and otherwise falls back to `normal`'s grey for all three.
                 command = badge(hl.get("DiagnosticWarn", "fg")),
                 terminal = badge(hl.get("String", "fg")),
-                select = badge(hl.get("Constant", "fg")),
                 inactive = {
                     a = { fg = dim, bg = bg, gui = "bold" },
                     b = { fg = dim, bg = bg },

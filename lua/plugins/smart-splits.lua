@@ -1,19 +1,13 @@
 return {
     "mrjones2014/smart-splits.nvim",
     lazy = false,
-    -- v3 ships no backends; tmux support is this separate plugin.
-    dependencies = {
-        { "smart-splits-nvim/backend-tmux", main = "smart-splits-backend-tmux" },
-    },
     config = function()
         require("smart-splits").setup({
             ignored_buftypes = { "nofile", "quickfix", "prompt" },
             ignored_filetypes = { "NvimTree" },
-            -- Outside tmux (headless checks, a bare terminal) no backend, else it warns.
-            mux = { backend = vim.env.TMUX and "smart-splits-backend-tmux" or nil },
         })
 
-        local function nav(wincmd, tmux_flag)
+        local function nav(wincmd)
             local cur = vim.api.nvim_get_current_win()
             local prev = vim.fn.win_getid(vim.fn.winnr("#"))
             vim.cmd("wincmd " .. wincmd)
@@ -41,19 +35,16 @@ return {
                     vim.cmd("wincmd l")
                 end
             end
-            if cur == vim.api.nvim_get_current_win() then
-                vim.fn.system(string.format([[tmux if -F '#{window_zoomed_flag}' '' 'select-pane %s']], tmux_flag))
-            end
         end
 
         vim.keymap.set("n", "<C-h>", function()
-            nav("h", "-L")
+            nav("h")
         end, { desc = "Nav left" })
         vim.keymap.set("n", "<C-j>", function()
-            nav("j", "-D")
+            nav("j")
         end, { desc = "Nav down" })
         vim.keymap.set("n", "<C-k>", function()
-            nav("k", "-U")
+            nav("k")
         end, { desc = "Nav up" })
         -- In toggleterm, up/down only: the shell takes <C-j> as Enter and <C-k> is
         -- unused, while <C-h>/<C-l> stay the shell's (backspace, clear screen).
@@ -61,15 +52,15 @@ return {
             pattern = "toggleterm",
             callback = function(ev)
                 vim.keymap.set("t", "<C-j>", function()
-                    nav("j", "-D")
+                    nav("j")
                 end, { buffer = ev.buf, desc = "Nav down" })
                 vim.keymap.set("t", "<C-k>", function()
-                    nav("k", "-U")
+                    nav("k")
                 end, { buffer = ev.buf, desc = "Nav up" })
             end,
         })
         vim.keymap.set("n", "<C-l>", function()
-            nav("l", "-R")
+            nav("l")
         end, { desc = "Nav right" })
     end,
 }

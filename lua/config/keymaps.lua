@@ -31,7 +31,7 @@ u.nmap("J", "mzJ`z")
 u.xmap("<", "<gv")
 u.xmap(">", ">gv")
 
--- Window navigation: <C-hjkl> bound by smart-splits plugin (nvim + tmux fallthrough)
+-- Window navigation: <C-hjkl> bound by smart-splits plugin (nvim splits)
 
 -- Page up down and center
 for _, d in ipairs({ "f", "b", "u", "d" }) do
@@ -271,7 +271,7 @@ require("which-key").add({
 })
 
 -- Copy a file:line reference to the system clipboard, for pasting into an
--- agent running OUTSIDE neovim (the workmux "agent" tmux window).
+-- agent running OUTSIDE neovim (e.g. a herdr pane).
 local function copy_agent_ref(opts)
     -- "%:." is the current file, relative to cwd
     local ref = vim.fn.expand("%:.")

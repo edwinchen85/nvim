@@ -106,7 +106,7 @@ function M.setup()
         end,
     })
 
-    -- Git run inside a terminal (e.g. the sidekick CLI float) is invisible to fugitive: no
+    -- Git run inside a terminal (e.g. toggleterm) is invisible to fugitive: no
     -- ShellCmdPost, and no FocusGained since nvim never lost focus. Leaving a terminal window
     -- is the cue: fugitive#DidChange(0, 1) expires the status cache and reloads every status
     -- window in the tab; hidden ones reload on their next BufEnter. Scheduled to run after

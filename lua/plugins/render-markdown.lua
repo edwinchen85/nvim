@@ -67,8 +67,8 @@ function M.config(_, opts)
     require("render-markdown").setup(opts)
 
     -- render_modes is checked against the global mode, so focusing a picker
-    -- (fff opens in insert) or the sidekick terminal unrenders every markdown
-    -- window on screen. Only the focused markdown window's mode should count;
+    -- (fff opens in insert) or a terminal unrenders every markdown window on
+    -- screen. Only the focused markdown window's mode should count;
     -- anywhere else, report normal. `env.mode.get` is the plugin's single mode
     -- read, see `core/ui.lua:97`.
     local mode = require("render-markdown.lib.env").mode

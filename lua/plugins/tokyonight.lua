@@ -20,8 +20,8 @@ return {
             style = "night", -- The theme comes in four styles, `storm`, `moon`, a darker variant `night` and `day`
             light_style = "day", -- The theme is used when the background is set to light
             transparent = false, -- Enable this to disable setting the background color
-            -- Off: nvim reads g:terminal_color_N once at TermOpen, so a :terminal (e.g. the
-            -- sidekick Claude) kept the old light/dark palette after a theme switch. Unset, it
+            -- Off: nvim reads g:terminal_color_N once at TermOpen, so a :terminal (e.g.
+            -- toggleterm) kept the old light/dark palette after a theme switch. Unset, it
             -- forwards ANSI indexes to Ghostty, which recolours live (same Tokyo Night palette).
             terminal_colors = false,
             styles = {

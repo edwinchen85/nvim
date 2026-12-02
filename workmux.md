@@ -14,7 +14,6 @@ Claude Code. No stashing, and an agent never edits the folder you are typing in.
 | `prefix + 1/2/3` | tmux | editor / server / agent window inside a worktree session      |
 | `tms`          | shell | Same picker as `prefix + o`                                     |
 | `<leader>zd`   | nvim  | Whole-branch diff in one buffer (`<leader>zD` against main)     |
-| `<leader>at`   | nvim  | Send file + selection to the Claude that sidekick owns          |
 | `<leader>ay`   | nvim  | Copy `path:start:end note` for the Claude in tmux window 3      |
 
 `prefix` is `C-Space`.

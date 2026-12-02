@@ -85,8 +85,8 @@ return {
         config = function(_, opts)
             require("fff_plus").setup(opts)
 
-            -- vim.ui.select on fff-plus' shared picker (sidekick's tool chooser,
-            -- code-action menus, ...). Replaces the snacks ui_select backend.
+            -- vim.ui.select on fff-plus' shared picker (code-action menus,
+            -- ...). Replaces the snacks ui_select backend.
             vim.ui.select = function(items, sopts, on_choice)
                 sopts = sopts or {}
                 local fmt = sopts.format_item or tostring

@@ -8,8 +8,8 @@ local M = {}
 ---@return string? hex `#rrggbb`, nil when the group leaves it unset
 function M.get(name, attr)
     -- Not `link = false`: that path resolves through the current window's
-    -- 'winhighlight', so inside e.g. the sidekick terminal `Normal` reads as its
-    -- remap target (SidekickChat, fg only) and the bg comes back nil. Follow links by hand.
+    -- 'winhighlight', so inside a window that remaps `Normal` (e.g. to an fg-only
+    -- group) the bg comes back nil. Follow links by hand.
     local v = vim.api.nvim_get_hl(0, { name = name })
     for _ = 1, 10 do
         if not v.link then

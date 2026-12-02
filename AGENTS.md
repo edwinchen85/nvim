@@ -32,18 +32,6 @@ be absent.
 - Database client: `lua/plugins/dadbod-grip.lua` (`<leader>D`; the query pad
   runs SQL with `<C-e>`, not upstream's `<C-CR>`). Usage guide: `db.md`.
 
-## Sidekick CLI float
-
-sidekick.nvim (`lua/plugins/sidekick.lua`) runs Claude in a right-side float,
-not a split; its keys and window-local state are in that file. Spread across:
-
-- `lua/util/sidekick.lua`: find/focus/leave the CLI window.
-- `lua/plugins/smart-splits.lua`: `<C-l>` takes the split to the right unless
-  the float hides it, else jumps into the float (floats sit outside the split
-  layout).
-- `lua/config/fugitive.lua`: leaving any terminal refreshes fugitive status.
-- `lua/config/checks/sidekick_float.lua`: drives all of the above headless.
-
 ## Breadcrumbs
 
 The winbar copies Zed's breadcrumbs (`path › function Name( )`). dropbar.nvim

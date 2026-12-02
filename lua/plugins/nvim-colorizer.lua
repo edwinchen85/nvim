@@ -10,7 +10,6 @@ return {
             "!NvimTree",
             "!toggleterm",
             "!markdown",
-            "!sidekick_terminal",
         },
         user_commands = true,
         options = {

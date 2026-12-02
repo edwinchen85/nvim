@@ -58,6 +58,17 @@ return {
             -- cond = hide_in_width,
         }
 
+        -- quicker.nvim names an editable quickfix buffer "quickfix-<bufnr>"; show it
+        -- as plain "quickfix", with [+] while there are unsaved edits.
+        local quickfix = {
+            function()
+                return "quickfix" .. (vim.bo.modified and " [+]" or "")
+            end,
+            cond = function()
+                return vim.bo.buftype == "quickfix"
+            end,
+        }
+
         local branch = { "branch", icon = { "", color = fg_of("Special") }, "|" }
 
         lualine.setup({
@@ -78,7 +89,7 @@ return {
                 lualine_a = { mode },
                 lualine_b = { branch },
                 -- No filename: the winbar breadcrumbs already show the path (config/breadcrumbs.lua).
-                lualine_c = { diff },
+                lualine_c = { quickfix, diff },
                 lualine_x = {
                     {
                         lazy_status.updates,

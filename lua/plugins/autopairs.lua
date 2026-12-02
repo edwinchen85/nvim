@@ -4,54 +4,31 @@ return {
     config = function()
         local npairs = require("nvim-autopairs")
         local Rule = require("nvim-autopairs.rule")
-        local ts_conds = require("nvim-autopairs.ts-conds")
 
         npairs.setup({
             check_ts = true,
-            ts_config = {
-                lua = { "string", "source" },
-                javascript = { "string", "template_string" },
-                java = false,
-            },
-            disable_filetype = { "TelescopePrompt", "snacks_picker_input", "spectre_panel", "vue" },
+            disable_filetype = { "snacks_picker_input", "vue" },
         })
 
-        -- press % => %% is only inside comment or string
-        npairs.add_rules({
-            Rule("%", "%", "lua"):with_pair(ts_conds.is_ts_node({ "string", "comment" })),
-            Rule("$", "$", "lua"):with_pair(ts_conds.is_not_ts_node({ "function" })),
-        })
-
-        -- Add spaces between parentheses
+        -- Space inside an empty pair pads both sides: ( | ) ; the closer then jumps over " )"
         npairs.add_rules({
             Rule(" ", " "):with_pair(function(opts)
                 local pair = opts.line:sub(opts.col - 1, opts.col)
                 return vim.tbl_contains({ "()", "[]", "{}" }, pair)
             end),
-            Rule("( ", " )")
-                :with_pair(function()
-                    return false
-                end)
-                :with_move(function(opts)
-                    return opts.prev_char:match(".%)") ~= nil
-                end)
-                :use_key(")"),
-            Rule("{ ", " }")
-                :with_pair(function()
-                    return false
-                end)
-                :with_move(function(opts)
-                    return opts.prev_char:match(".%}") ~= nil
-                end)
-                :use_key("}"),
-            Rule("[ ", " ]")
-                :with_pair(function()
-                    return false
-                end)
-                :with_move(function(opts)
-                    return opts.prev_char:match(".%]") ~= nil
-                end)
-                :use_key("]"),
         })
+        for _, close in ipairs({ ")", "}", "]" }) do
+            local open = ({ [")"] = "(", ["}"] = "{", ["]"] = "[" })[close]
+            npairs.add_rules({
+                Rule(open .. " ", " " .. close)
+                    :with_pair(function()
+                        return false
+                    end)
+                    :with_move(function(opts)
+                        return opts.prev_char:match(".%" .. close) ~= nil
+                    end)
+                    :use_key(close),
+            })
+        end
     end,
 }

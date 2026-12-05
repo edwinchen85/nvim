@@ -1,6 +1,8 @@
 vim.keymap.set("n", "<space>", "", { noremap = true, silent = true })
 vim.g.mapleader = " "
-vim.g.maplocalleader = " "
+-- Not " ": which-key counts every <localleader> map as buffer-local (which-key/node.lua
+-- `is_local`), so a shared space key floods its buffer-only view (`?` in zdiff).
+vim.g.maplocalleader = "\\"
 
 -- Run :Git commands over a pipe instead of a pty. The pty makes hook tools
 -- (husky -> yarn/lint-staged/next) detect a TTY and emit cursor/color escapes

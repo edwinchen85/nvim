@@ -57,12 +57,27 @@ return {
                 map("n", "?", function()
                     require("which-key").show({ global = false })
                 end, "Show zdiff keys")
+                -- ? opened the list, so listing it there says nothing.
+                require("which-key").add({ "?", buffer = ev.buf, hidden = true })
             end,
         })
     end,
     config = function()
         -- Vue hunks get each SFC block highlighted in its own language (config/zdiff
         -- split_vue). zdiff/session.lua looks up `syntax.highlights` at each render.
+        -- A "? keys" hint after the title. zdiff/session.lua `Session:render` replaces
+        -- every line (dropping extmarks), so re-add it after each render.
+        local Session = require("zdiff.session")
+        local render = Session.render
+        local hint = vim.api.nvim_create_namespace("zdiff_hint")
+        Session.render = function(self, ...)
+            local ret = render(self, ...)
+            vim.api.nvim_buf_clear_namespace(self.buf, hint, 0, -1)
+            vim.api.nvim_buf_set_extmark(self.buf, hint, 0, 0, {
+                virt_text = { { "  press ? for keys", "Comment" } },
+            })
+            return ret
+        end
         local syntax = require("zdiff.syntax")
         local highlights = syntax.highlights
         syntax.highlights = function(files, patch_rows)

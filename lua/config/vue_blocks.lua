@@ -1,7 +1,7 @@
 -- Which language a line of a Vue SFC belongs to, one line at a time.
 --
 -- Shared by the diff-hunk treesitter injections (config/diff_lang) and the
--- zdiff highlighter patch (plugins/zdiff): both see hunk lines without the
+-- zdiff highlighter patch (config/zdiff): both see hunk lines without the
 -- surrounding SFC structure, so the block is tracked as a value the caller
 -- threads through `step`.
 --

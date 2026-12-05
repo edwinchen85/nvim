@@ -77,7 +77,9 @@ function M.render()
             end
         end
     end
-    return M.cells(signs) .. number
+    -- one blank cell between the signs and the number: an icon like ⚠ is one
+    -- cell wide to nvim but the font draws it wider, over the first digit
+    return M.cells(signs) .. (number ~= "" and " " or "") .. number
 end
 
 function M.setup()

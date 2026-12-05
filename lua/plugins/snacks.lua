@@ -19,8 +19,6 @@ return {
                 max_height = 30,
             },
         },
-        input = {},
-        notifier = {},
     },
     config = function(_, opts)
         -- Image previews only in prose files. snacks attaches to every language with a

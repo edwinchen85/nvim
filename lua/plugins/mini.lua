@@ -12,6 +12,20 @@ return {
             end
         end,
     },
+    -- Notifications: vim.notify toasts, history, LSP progress
+    {
+        "echasnovski/mini.notify",
+        lazy = false, -- vim.notify must be replaced before core.lsp and quicker wrap it
+        priority = 1000,
+        version = false,
+        config = function()
+            local notify = require("mini.notify")
+            notify.setup({ lsp_progress = { enable = true } })
+            vim.notify = notify.make_notify()
+        end,
+    },
+    -- Close buffers, keep window layout
+    { "echasnovski/mini.bufremove", lazy = true, version = false, opts = {} },
     -- Split & join
     {
         "echasnovski/mini.splitjoin",

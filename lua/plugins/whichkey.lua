@@ -46,14 +46,18 @@ return {
         {
             "<leader>c",
             function()
-                Snacks.bufdelete()
+                require("mini.bufremove").delete()
             end,
             desc = "Close Buffer",
         },
         {
             "<leader>C",
             function()
-                Snacks.bufdelete.all()
+                for _, buf in ipairs(vim.api.nvim_list_bufs()) do
+                    if vim.bo[buf].buflisted then
+                        require("mini.bufremove").delete(buf)
+                    end
+                end
             end,
             desc = "Close All Buffers",
         },
@@ -68,7 +72,7 @@ return {
         {
             "<leader>nh",
             function()
-                Snacks.notifier.show_history()
+                require("mini.notify").show_history()
             end,
             desc = "Notification History",
         },

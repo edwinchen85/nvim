@@ -1,6 +1,5 @@
 -- Rust-backed file finder + live grep, plus fff-plus for buffers / lines /
--- git-status pickers built on the same UI. Remaining snacks pickers (help,
--- keymaps, qflist, lsp, git log/branches, ...) have no fff equivalent and stay.
+-- git-status pickers built on the same UI.
 return {
     {
         "dmtrKovalenko/fff",

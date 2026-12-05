@@ -24,7 +24,8 @@ be absent.
   gutter: git sign and diagnostic sign side by side in one sign column);
   `lua/plugins/treesitter.lua` sets up
   `config/diff_lang.lua`. `config/conflict_markers.lua` and `config/vue_blocks.lua`
-  are shared libraries (the latter also used by the zdiff patch). Checks live in
+  are shared libraries (the latter also used by `config/zdiff.lua`, the zdiff
+  helpers `lua/plugins/zdiff.lua` patches in). Checks live in
   `lua/config/checks/`; `noeol` has none.
 - Floats inherit the global `winborder = "rounded"`; one that must be borderless
   needs `border = "none"`.

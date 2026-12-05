@@ -36,6 +36,7 @@ return {
             { "<leader>f", group = "Find" },
             { "<leader>n", group = "Notification" },
             { "<leader>r", group = "Window" },
+            { "<leader>t", group = "Trouble" },
             { "<leader>z", group = "Zdiff" },
             { "<leader><tab>", group = "Toggle" },
         },

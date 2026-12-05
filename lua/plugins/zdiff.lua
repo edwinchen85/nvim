@@ -51,7 +51,8 @@ return {
                     vim.keymap.set(mode, lhs, rhs, { buffer = ev.buf, silent = true, desc = desc })
                 end
                 map("n", "o", "<cmd>ZdiffOpen<cr>", "Open source line")
-                map("n", "<Tab>", "<cmd>ZdiffToggle<cr>", "Toggle file") -- not <Space>: that is <leader>
+                map("n", "<Tab>", "<cmd>ZdiffToggle<cr>", "Toggle file")
+                map("n", "R", "<cmd>ZdiffRefresh<cr>", "Refresh") -- not <Space>: that is <leader>
                 map({ "n", "x" }, "Y", yank_ref, "Yank file:line reference")
                 -- which-key lists only this buffer's maps (which-key README, `global = false`).
                 map("n", "?", function()

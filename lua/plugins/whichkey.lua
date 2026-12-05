@@ -34,6 +34,9 @@ return {
             { "<leader>a", group = "AI" },
             { "<leader>d", group = "Debug" },
             { "<leader>f", group = "Find" },
+            { "<leader>n", group = "Notification" },
+            { "<leader>r", group = "Window" },
+            { "<leader>z", group = "Zdiff" },
             { "<leader><tab>", group = "Toggle" },
         },
         disable = {
@@ -68,7 +71,6 @@ return {
         { "<leader>w", "<cmd>w<cr>", desc = "Save" },
         { "<leader>W", "<cmd>noa w<cr>", desc = "Save (No Format)" },
         { "<leader><leader>", "<C-^>", desc = "Previous Buffer" },
-        { "<leader>n", group = "Notification" },
         {
             "<leader>nh",
             function()

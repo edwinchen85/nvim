@@ -22,6 +22,9 @@ Opts deep-merge into the defaults, so an overridden entry inherits every field
 left unset. Spell out each inherited field that changes behaviour, e.g.
 `expr = false` on a sidekick key whose default is an `expr` map (textlock, E565).
 
+Floats inherit the global `winborder = "rounded"`; one that must be borderless
+sets `border = "none"`.
+
 ## Terminal windows
 
 Resize only on an explicit user action (a zoom or width key, `VimResized`),

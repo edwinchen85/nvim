@@ -1,49 +1,14 @@
 # AGENTS.md
 
-Personal Neovim config in Lua, plugins via **lazy.nvim**. Targets web development
-(TypeScript, Vue, React).
+Personal Neovim config in Lua (lazy.nvim), tuned for TypeScript, Vue and React work.
 
-- Writing or reviewing code: `CODING_STANDARDS.md`. Domain terms (hunk, Vue SFC
-  block, conflict marker): `CONTEXT.md`. Decisions: `docs/adr/`.
-- **Checks**: `scripts/check.sh` runs stylua, luacheck and every
-  `lua/config/checks/*.lua`; it is the pre-commit hook (`.githooks/`). Run it
-  before reporting work as done.
-- **Trying keys by hand**: `scripts/drive.sh` runs a hidden nvim with the full
-  config and sends it keys as real typing (usage at its top).
+- Run `scripts/check.sh` before reporting work as done: stylua, luacheck and
+  every check. It is also the pre-commit hook.
+- To try keys by hand, `scripts/drive.sh` drives a hidden nvim with real typing
+  (usage at its top).
+- `config.theme` lives in a separate repo, so it may be absent.
 
-## Layout
-
-`init.lua` loads the config; `config.theme` lives in a separate repo, so it may
-be absent.
-
-- `lua/plugins/*.lua` each return a lazy.nvim spec; `lua/plugins/lsp/` is a
-  second import group.
-- `lua/config/settings.lua` calls `setup()` on `config/fugitive.lua` (status
-  buffer; `fugitive_word_diff.lua`), `config/noeol.lua`, `config/hunk_yank.lua`
-  (marker-free `Vy` of hunk lines) and `config/statuscolumn.lua` (draws the
-  gutter: git sign and diagnostic sign side by side in one sign column);
-  `lua/plugins/treesitter.lua` sets up
-  `config/diff_lang.lua`. `config/conflict_markers.lua` and `config/vue_blocks.lua`
-  are shared libraries (the latter also used by `config/zdiff.lua`, the zdiff
-  helpers `lua/plugins/zdiff.lua` patches in). Checks live in
-  `lua/config/checks/`; `noeol` has none.
-- Floats inherit the global `winborder = "rounded"`; one that must be borderless
-  needs `border = "none"`.
-- Debugging: `lua/plugins/dap.lua` (nvim-dap, keys under `<leader>d`; adapters
-  from mason: `js-debug-adapter`, `delve`).
-- Database client: `lua/plugins/dadbod-grip.lua` (`<leader>D`; the query pad
-  runs SQL with `<C-e>`, not upstream's `<C-CR>`). Usage guide: `db.md`.
-
-## Breadcrumbs
-
-The winbar copies Zed's breadcrumbs (`path › function Name( )`). dropbar.nvim
-(`lua/plugins/dropbar.lua`) only hosts the bar; `lua/config/breadcrumbs.lua`
-builds the trail and its colours from `queries/<lang>/outline.scm` (js, ts, tsx,
-lua). A language without that query falls back to dropbar's own symbol names.
-
-## LSP and completion
-
-- Servers: `lua/plugins/lsp/lsp.lua`; its comments explain the `.vue` split
-  (`vtsls` + `vue_ls`, `ts_ls` for plain TS/JS). Installs:
-  `lua/plugins/lsp/mason.lua`. Attach keymaps: `lua/core/lsp.lua`.
-- Completion: blink.cmp, `lua/plugins/blink.lua`.
+For writing or reviewing code, see `CODING_STANDARDS.md`. For domain terms
+(hunk, Vue SFC block, conflict marker), see `CONTEXT.md`. For past decisions,
+see `docs/adr/`. For how the breadcrumbs and the Vue language servers work, see
+`docs/ARCHITECTURE.md`.

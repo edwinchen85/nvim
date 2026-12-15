@@ -10,10 +10,6 @@ vim.g.maplocalleader = "\\"
 -- rendering. Pipe mode = clean hook output; trade-off is no push/fetch progress bars.
 vim.g.fugitive_pty_debug_override = 0
 
--- CURL_CA_BUNDLE points to a missing Zscaler cert; redirect to system bundle
--- so all plugin subprocesses (mason, kulala, treesitter) use a valid CA path
-vim.env.CURL_CA_BUNDLE = "/etc/ssl/cert.pem"
-
 -- Disable builtin plugins that bog down speed (including netrw)
 for _, p in ipairs({
     "matchparen",

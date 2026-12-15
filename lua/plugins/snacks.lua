@@ -75,6 +75,15 @@ return {
             end
             return update(self)
         end
+        -- An image buffer's progress() clears its lines while loading, which marks the
+        -- buffer modified, so closing it asks to save. Clear the flag after.
+        local progress = placement.progress
+        placement.progress = function(self)
+            progress(self)
+            if vim.api.nvim_buf_is_valid(self.buf) then
+                vim.bo[self.buf].modified = false
+            end
+        end
         require("snacks").setup(opts)
         -- An image buffer that is unloaded and later reloaded while events are off
         -- ('eventignore', as some plugins set it) skips snacks' BufReadCmd, so the raw

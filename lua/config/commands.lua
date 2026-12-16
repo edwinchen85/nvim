@@ -76,13 +76,9 @@ end
 
 command("ToggleInlayHint", toggle_inlay_hint, {})
 
--- virtual text — read live state instead of tracking external variable
+-- inline diagnostics (tiny-inline-diagnostic replaces the built-in virtual_text)
 local function toggle_virtual_text()
-    local enabled = vim.diagnostic.config().virtual_text
-    vim.diagnostic.config({
-        virtual_text = not enabled,
-        underline = not enabled,
-    })
+    require("tiny-inline-diagnostic").toggle()
 end
 
 command("ToggleVirtualText", toggle_virtual_text, {})

@@ -66,12 +66,11 @@ local severity = vim.diagnostic.severity
 
 vim.diagnostic.config({
     float = float_opts,
-    -- the built-in [d / ]d (_core/defaults.lua) read this; open the float on arrival
-    jump = {
-        on_jump = function(_, bufnr)
-            vim.diagnostic.open_float({ bufnr = bufnr, focus = false })
-        end,
-    },
+    -- tiny-inline-diagnostic (plugins/tiny-inline-diagnostic.lua) draws these instead
+    virtual_text = false,
+    underline = { severity = { min = severity.INFO } },
+    update_in_insert = false,
+    severity_sort = true,
     signs = {
         text = {
             [severity.ERROR] = " ",

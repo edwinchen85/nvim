@@ -59,10 +59,12 @@ return {
         }
 
         -- quicker.nvim names an editable quickfix buffer "quickfix-<bufnr>"; show it
-        -- as plain "quickfix", with [+] while there are unsaved edits.
+        -- as plain "quickfix" plus the list title (what was searched), with [+]
+        -- while there are unsaved edits.
         local quickfix = {
             function()
-                return "quickfix" .. (vim.bo.modified and " [+]" or "")
+                local title = vim.fn.getqflist({ title = 0 }).title
+                return "quickfix" .. (title ~= "" and (" " .. title) or "") .. (vim.bo.modified and " [+]" or "")
             end,
             cond = function()
                 return vim.bo.buftype == "quickfix"

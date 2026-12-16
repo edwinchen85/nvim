@@ -20,6 +20,23 @@ return {
             -- `:colorscheme` (config.theme runs after plugins) wipes custom groups.
             vim.api.nvim_create_autocmd("ColorScheme", { callback = define_hl })
             require("fff").setup(opts)
+
+            -- <C-q> sends results to quickfix with no title, so a reopened list
+            -- doesn't say what was searched. Title it with the query (lualine shows
+            -- it). Keymaps read `P.send_to_quickfix` on each open
+            -- (fff/picker_ui/ui_creator.lua), so wrapping the module field is enough.
+            local picker_ui = require("fff.picker_ui.picker_ui")
+            local state = require("fff.picker_ui.picker_ui_state").state
+            local send_to_quickfix = picker_ui.send_to_quickfix
+            picker_ui.send_to_quickfix = function(...)
+                local query, mode = state.query, state.mode
+                local ret = send_to_quickfix(...)
+                if query and query ~= "" then
+                    local title = (mode == "grep" and "grep: " or "files: ") .. query
+                    vim.fn.setqflist({}, "a", { title = title })
+                end
+                return ret
+            end
         end,
         opts = {
             hl = { grep_match = "FFFGrepMatch" },

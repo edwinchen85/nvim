@@ -181,6 +181,9 @@ return {
             -- augroup to clear; `true` only ran `silent! autocmd! FileExplorer *`, which
             -- left a stale E216 in v:errmsg.
             hijack_netrw = false,
+            -- keep the cursor on the name, off the icon: Ghostty under Herdr draws a
+            -- Nerd Font glyph under the cursor block as a "?" box
+            hijack_cursor = true,
             sync_root_with_cwd = true,
             respect_buf_cwd = true,
             hijack_directories = { enable = false },
@@ -214,7 +217,7 @@ return {
                             arrow_open = "",
                         },
                         git = {
-                            unstaged = "",
+                            unstaged = "●", -- U+25CF: Herdr stretches Nerd Font dots to the cell
                         },
                     },
                 },

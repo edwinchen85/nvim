@@ -101,9 +101,10 @@ return {
         config = function(_, opts)
             require("fff_plus").setup(opts)
 
-            -- vim.ui.select on fff-plus' shared picker (code-action menus,
-            -- ...). Replaces the snacks ui_select backend.
-            vim.ui.select = function(items, sopts, on_choice)
+            -- vim.ui.select: short lists get a float under the cursor
+            -- (config/inline_select), longer ones fff-plus' shared picker so
+            -- they can be filtered. Replaces the snacks ui_select backend.
+            local function fff_select(items, sopts, on_choice)
                 sopts = sopts or {}
                 local fmt = sopts.format_item or tostring
                 local picked = false
@@ -145,6 +146,13 @@ return {
                         keymaps = { select_split = false, select_vsplit = false, select_tab = false },
                     })
                     :open()
+            end
+            local inline = require("config.inline_select")
+            vim.ui.select = function(items, sopts, on_choice)
+                if #items > 0 and #items <= inline.max then
+                    return inline.select(items, sopts, on_choice)
+                end
+                return fff_select(items, sopts, on_choice)
             end
             -- fff-plus centres its frame and ignores `layout.anchor`; pin it to the
             -- bottom edge so it matches fff's ivy placement. It also lays out

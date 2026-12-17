@@ -66,6 +66,13 @@ return {
             desc = "Close All Buffers",
         },
         { "<leader>e", "<cmd>NvimTreeToggle<cr>", desc = "Explorer" },
+        {
+            "<leader>E",
+            function()
+                require("config.superfile").open()
+            end,
+            desc = "Superfile",
+        },
         { "<leader>q", "<cmd>ToggleQuickFix<cr>", desc = "Toggle Quickfix" },
         { "<leader>rw", "<cmd>RotateWindows<cr>", desc = "Rotate Windows" },
         { "<leader>v", "<cmd>vsp #<cr>", desc = "Vsplit Last" },

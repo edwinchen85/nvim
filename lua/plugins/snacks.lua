@@ -13,6 +13,8 @@ return {
     opts = {
         -- Full screen: snacks/win.lua treats a 0 width/height as the whole editor.
         lazygit = { win = { width = 0, height = 0, border = "none" } },
+        -- Animate <C-d>/<C-u>, gg/G and mouse scrolls, like VS Code.
+        scroll = { enabled = true },
         image = {
             force = true, -- try displaying the image, even if the terminal does not support it
             doc = {

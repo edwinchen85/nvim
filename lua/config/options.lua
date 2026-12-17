@@ -73,7 +73,7 @@ vim.opt.splitright = true -- Put new windows right of current
 vim.opt.diffopt = "algorithm:histogram,closeoff,hiddenoff,filler,indent-heuristic,internal,vertical,linematch:60"
 vim.opt.tabstop = 4
 vim.opt.termguicolors = true -- You will have bad experience for diagnostic messages when it's default 4000.
-vim.opt.wrap = false -- display lines as one long line
+vim.opt.wrap = true -- wrap long lines (lets smoothscroll scroll them by screen line)
 vim.opt.winborder = "rounded" -- default border for floats that do not set their own
 vim.opt.undofile = true
 vim.opt.redrawtime = 10000 -- Allow more time to for loading syntax on large files
@@ -84,6 +84,7 @@ vim.opt.writebackup = false
 vim.opt.swapfile = false
 vim.opt.scrolloff = 8 -- Lines of context
 vim.opt.sidescrolloff = 8 -- Columns of context
+vim.opt.smoothscroll = true -- scroll wrapped lines by screen line, not whole line
 vim.opt.shell = "/bin/zsh"
 vim.opt.shortmess:append("cAS")
 vim.opt.fillchars:append("eob: ")

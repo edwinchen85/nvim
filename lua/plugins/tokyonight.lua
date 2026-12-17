@@ -91,6 +91,13 @@ return {
                 --
                 -- fg only, so the undercurl from DiagnosticUnderlineHint survives.
                 hl.DiagnosticUnnecessary = { fg = require("tokyonight.util").blend_bg(c.fg, 0.5) }
+
+                -- Line numbers: tokyonight's fg_gutter (#3b4261) is below Herdr's
+                -- minimum_contrast (1.6) on the moon bg, so Herdr lifts it to near
+                -- white. c.comment is the comment colour, without the italic.
+                hl.LineNr = { fg = c.comment }
+                hl.LineNrAbove = { fg = c.comment }
+                hl.LineNrBelow = { fg = c.comment }
             end,
         })
 

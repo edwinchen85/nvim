@@ -1,6 +1,11 @@
 local M = {
     "numToStr/Comment.nvim",
-    lazy = false,
+    -- <leader>/ is the only entry point; Comment's own gc/gb maps are off (see
+    -- setup), which leaves nvim's built-in gc/gcc in place.
+    keys = {
+        { "<leader>/", "<Plug>(comment_toggle_linewise_current)", desc = "Comment", remap = true },
+        { "<leader>/", "<Plug>(comment_toggle_linewise_visual)", mode = "x", desc = "Comment", remap = true },
+    },
     dependencies = {
         {
             "JoosepAlviste/nvim-ts-context-commentstring",
@@ -10,12 +15,6 @@ local M = {
 }
 
 function M.config()
-    local wk = require("which-key")
-    wk.add({
-        { "<leader>/", "<Plug>(comment_toggle_linewise_current)", desc = "Comment", mode = "n" },
-        { "<leader>/", "<Plug>(comment_toggle_linewise_visual)", desc = "Comment", mode = "v" },
-    })
-
     vim.g.skip_ts_context_commentstring_module = true
     ---@diagnostic disable: missing-fields
     require("ts_context_commentstring").setup({
@@ -27,6 +26,7 @@ function M.config()
         pre_hook = function(ctx)
             return ts_pre_hook(ctx) or vim.bo.commentstring
         end,
+        mappings = { basic = false, extra = false },
     })
 end
 

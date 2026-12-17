@@ -242,6 +242,13 @@ require("which-key").add({
     { "<leader>g", group = "Git" },
     { "<leader>gg", "<cmd>Gedit :<cr>", desc = "Fugitive" },
     {
+        "<leader>gz",
+        function()
+            Snacks.lazygit()
+        end,
+        desc = "Lazygit",
+    },
+    {
         "<leader>gi",
         function()
             require("gitsigns").preview_hunk_inline()

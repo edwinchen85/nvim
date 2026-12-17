@@ -25,7 +25,7 @@ u.tmap("<C-o>", "<C-\\><C-n>")
 u.nmap("<C-w>m", ":MaximizerToggle!<cr>")
 
 -- Better join
-u.nmap("J", "mzJ`z")
+u.nmap("J", [['mz' . v:count1 . 'J`z']], { expr = true })
 
 -- Better indenting
 u.xmap("<", "<gv")
